@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHI End-of-Year Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Lato', sans-serif;
+  background: #f5f0ea;
+  color: #1e1e2e;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+header {
+  text-align: center;
+  padding: 28px 20px 20px;
+  border-bottom: 2px solid #8b1a1a;
+  margin-bottom: 24px;
+}
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: #8b1a1a;
+  margin-bottom: 6px;
+  letter-spacing: 0.01em;
+}
+header p {
+  color: #666;
+  font-size: 13px;
+}
+.tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+.tab-btn {
+  background: #fff;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  padding: 7px 13px;
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.01em;
+}
+.tab-btn:hover { border-color: #8b1a1a; color: #8b1a1a; }
+.tab-btn.active { background: #8b1a1a; border-color: #8b1a1a; color: #fff; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #8b1a1a;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ddd0c0;
+}
+.sub-label {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8b1a1a;
+  margin: 24px 0 10px;
+}
+.key-terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.term-item {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.term-item strong {
+  display: block;
+  font-size: 14px;
+  color: #1e1e2e;
+  margin-bottom: 2px;
+}
+.term-item span { font-size: 13px; color: #666; }
+.who-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.who-card {
+  background: #fff;
+  border: 1.5px solid #c8b8a8;
+  border-radius: 8px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  user-select: none;
+}
+.who-card:hover { border-color: #8b1a1a; }
+.who-card .clue {
+  font-style: italic;
+  color: #333;
+  font-size: 13.5px;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.who-card .answer-area {
+  border-top: 1px dashed #ccc;
+  padding-top: 8px;
+}
+.who-card .answer {
+  display: none;
+  font-weight: 700;
+  color: #8b1a1a;
+  font-size: 14px;
+}
+.who-card.revealed .answer { display: block; }
+.who-card .hint { font-size: 12px; color: #aaa; }
+.who-card.revealed .hint { display: none; }
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.check-item {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.check-q {
+  padding: 11px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  gap: 12px;
+}
+.check-q:hover { background: #faf7f4; }
+.check-a {
+  display: none;
+  padding: 10px 16px;
+  background: #f5f0ea;
+  border-top: 1px solid #e8e0d5;
+  font-size: 13.5px;
+  color: #333;
+  line-height: 1.55;
+}
+.check-item.open .check-a { display: block; }
+.reveal-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #8b1a1a;
+  background: #fceaea;
+  border-radius: 4px;
+  padding: 2px 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.tip-box {
+  background: #fffbf0;
+  border-left: 4px solid #c8860a;
+  border-radius: 0 6px 6px 0;
+  padding: 11px 15px;
+  margin: 16px 0;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.55;
+}
+.tip-box strong { color: #7a4f00; }
+.rel-table-wrap { overflow-x: auto; margin-bottom: 4px; }
+.rel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 560px;
+}
+.rel-table th {
+  background: #8b1a1a;
+  color: #fff;
+  padding: 9px 12px;
+  text-align: left;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rel-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e0d0c0;
+  vertical-align: top;
+}
+.rel-table tr:nth-child(even) td { background: #faf7f4; }
+.rel-table tr:last-child td { border-bottom: none; }
+.rel-table td:first-child { font-weight: 700; color: #1e1e2e; }
+.small-note { font-size: 12px; color: #999; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>World History I — End of Year Study Guide</h1>
+  <p>Click a unit tab to get started. For "Who Am I?" cards, click to reveal the answer. For self-check questions, click to reveal.</p>
+</header>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab(this,'prehistoric')">Prehistoric World</button>
+  <button class="tab-btn" onclick="showTab(this,'rivervalleys')">River Valleys</button>
+  <button class="tab-btn" onclick="showTab(this,'religions')">World Religions</button>
+  <button class="tab-btn" onclick="showTab(this,'greecrome')">Greece &amp; Rome</button>
+  <button class="tab-btn" onclick="showTab(this,'byzantine')">Byzantine &amp; Islam</button>
+  <button class="tab-btn" onclick="showTab(this,'middleages')">Middle Ages</button>
+  <button class="tab-btn" onclick="showTab(this,'renaissance')">Renaissance</button>
+</div>
+
+<!-- PREHISTORIC -->
+<div class="tab-content active" id="tab-prehistoric">
+  <h2 class="section-title">Prehistoric World</h2>
+  <div class="sub-label">Key Terms</div>
+  <div class="key-terms">
+    <div class="term-item"><strong>Prehistory</strong><span>Anything that happened before writing was invented</span></div>
+    <div class="term-item"><strong>Paleolithic Era</strong><span>Old Stone Age — nomadic, hunting and gathering</span></div>
+    <div class="term-item"><strong>Neolithic Era</strong><span>New Stone Age — farming, permanent settlements</span></div>
+    <div class="term-item"><strong>Nomad</strong><span>A person who moves from place to place; no permanent home</span></div>
+    <div class="term-item"><strong>Agricultural Revolution</strong><span>When humans first learned to farm; led to settled life</span></div>
+    <div class="term-item"><strong>Hunter-gatherer</strong><span>People who survive by hunting animals and gathering plants</span></div>
+  </div>
+  <div class="tip-box"><strong>Key distinction:</strong> Neolithic Revolution = Agricultural Revolution. Same thing, different names. Both refer to when humans first began farming and stopped wandering.</div>
+  <div class="sub-label">Who Am I? — Click to Reveal</div>
+  <p class="small-note">Click any card to see the answer.</p>
+  <div class="who-grid">
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the period before writing was invented. Without me, historians rely entirely on artifacts and bones."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Prehistory</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"We followed animal migrations to survive. We had no permanent home. Food determined where we went."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Paleolithic Nomads / Hunter-gatherers</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the shift that allowed humans to stop wandering and build the first towns. Everything civilization later achieved depended on me."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">The Agricultural Revolution (Neolithic Revolution)</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"Scientists believe I am the continent where human life first appeared. Fossil evidence from my eastern region supports this."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Africa</div></div>
+    </div>
+  </div>
+  <div class="sub-label">Self-Check</div>
+  <div class="check-list">
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What is the key difference between Paleolithic and Neolithic humans?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Paleolithic = nomadic hunter-gatherers, no permanent settlements. Neolithic = farming, permanent settlements, pottery, and domesticated animals.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What factor most affected the movements of early nomadic societies?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Survival needs — they moved to follow food sources (animals, plants, water). Not religion, tribal treaties, or mineral deposits.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What was the most important change caused by the agricultural revolution?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Development of permanent settlements. Once people could farm, they no longer needed to move to find food.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RIVER VALLEYS -->
+<div class="tab-content" id="tab-rivervalleys">
+  <h2 class="section-title">River Valley Civilizations</h2>
+  <div class="sub-label">Rivers You Must Know</div>
+  <div class="key-terms">
+    <div class="term-item"><strong>Nile River</strong><span>Egypt</span></div>
+    <div class="term-item"><strong>Tigris &amp; Euphrates</strong><span>Mesopotamia (Fertile Crescent)</span></div>
+    <div class="term-item"><strong>Indus River</strong><span>India (Gupta Empire)</span></div>
+    <div class="term-item"><strong>Huang He</strong><span>China</span></div>
+  </div>
+  <div class="sub-label">Key Terms</div>
+  <div class="key-terms">
+    <div class="term-item"><strong>Mesopotamia</strong><span>"Land between rivers" — world's first civilization; in the Fertile Crescent</span></div>
+    <div class="term-item"><strong>Cuneiform</strong><span>World's first writing system; wedge-shaped marks; invented by Sumerians</span></div>
+    <div class="term-item"><strong>Hieroglyphics</strong><span>Picture-based writing system used in ancient Egypt</span></div>
+    <div class="term-item"><strong>Hammurabi's Code</strong><span>Babylonian law code; "an eye for an eye" — harsh but clear</span></div>
+    <div class="term-item"><strong>Mandate of Heaven</strong><span>Chinese idea that emperors rule only with divine approval; lose it and lose power</span></div>
+    <div class="term-item"><strong>Fertile Crescent</strong><span>Region in Middle East with rich farmland; home of the first civilizations</span></div>
+  </div>
+  <div class="tip-box"><strong>Test tip:</strong> All early civilizations developed near rivers for the same reason — <em>fertile soil for farming</em>. That is the correct answer every time the question asks "why here?"</div>
+  <div class="sub-label">Who Am I? — Click to Reveal</div>
+  <p class="small-note">Click any card to see the answer.</p>
+  <div class="who-grid">
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the world's first writing system. Scribes used a reed stylus to press wedge-shaped marks into clay tablets."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Cuneiform (Sumer / Mesopotamia)</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"My law code said 'an eye for an eye.' I ruled Babylon and I am famous for making laws very clear — and very harsh."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Hammurabi</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the picture-based writing system used in ancient Egypt. You can find me carved on temple walls and inside pyramids."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Hieroglyphics</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the Chinese idea that emperors can only rule as long as they govern justly. Lose my blessing and you lose your throne."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Mandate of Heaven</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the first civilization that emerged in the Fertile Crescent, located between two famous rivers."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Mesopotamia</div></div>
+    </div>
+  </div>
+  <div class="sub-label">Self-Check</div>
+  <div class="check-list">
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">Why did early civilizations develop in the Nile Valley and Mesopotamia?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">The soil was fertile for farming. Rivers flooded regularly, depositing rich silt that made agriculture possible.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What characteristic was most common in ancient river valley civilizations?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Hereditary rule — power passed through royal families. Also common: social hierarchy, organized religion, writing systems, and trade.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What justified the ruling authority of China's ancient dynasties?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">The Mandate of Heaven — the idea that emperors ruled with divine approval as long as they governed justly.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WORLD RELIGIONS -->
+<div class="tab-content" id="tab-religions">
+  <h2 class="section-title">World Religions</h2>
+  <div class="tip-box"><strong>This is the biggest topic on the test.</strong> Know your sacred texts, key figures, origins, and core beliefs. The table below covers everything you need.</div>
+  <div class="sub-label">Religion Comparison Table</div>
+  <div class="rel-table-wrap">
+    <table class="rel-table">
+      <thead>
+        <tr>
+          <th>Religion</th>
+          <th>Sacred Text</th>
+          <th>Key Figure(s)</th>
+          <th>Origin</th>
+          <th>Core Belief</th>
+          <th>Mono / Poly?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Judaism</td>
+          <td>Torah</td>
+          <td>Abraham, Moses</td>
+          <td>Middle East</td>
+          <td>Covenant with one God; moral law (Ten Commandments)</td>
+          <td>Monotheistic</td>
+        </tr>
+        <tr>
+          <td>Christianity</td>
+          <td>Bible</td>
+          <td>Jesus Christ</td>
+          <td>Middle East</td>
+          <td>Jesus is Son of God; salvation through faith</td>
+          <td>Monotheistic</td>
+        </tr>
+        <tr>
+          <td>Islam</td>
+          <td>Quran (Qur'an)</td>
+          <td>Muhammad</td>
+          <td>Arabian Peninsula</td>
+          <td>Submission to Allah; Five Pillars; pilgrimage to Mecca (Hajj)</td>
+          <td>Monotheistic</td>
+        </tr>
+        <tr>
+          <td>Hinduism</td>
+          <td>Vedas &amp; Upanishads</td>
+          <td>Brahma, Vishnu, Shiva</td>
+          <td>India</td>
+          <td>Karma, reincarnation, dharma; many paths to truth</td>
+          <td>Polytheistic</td>
+        </tr>
+        <tr>
+          <td>Buddhism</td>
+          <td>—</td>
+          <td>Siddhartha Gautama</td>
+          <td>India</td>
+          <td>Eightfold Path; end suffering; achieve enlightenment (nirvana)</td>
+          <td>Neither</td>
+        </tr>
+        <tr>
+          <td>Taoism</td>
+          <td>Tao Te Ching</td>
+          <td>Laozi</td>
+          <td>China</td>
+          <td>Live in harmony with nature; simplicity; humility in all things</td>
+          <td>Neither</td>
+        </tr>
+        <tr>
+          <td>Shintoism</td>
+          <td>—</td>
+          <td>—</td>
+          <td>Japan</td>
+          <td>Respect and honor nature spirits (kami)</td>
+          <td>Polytheistic</td>
+        </tr>
+        <tr>
+          <td>Confucianism</td>
+          <td>Analects</td>
+          <td>Confucius</td>
+          <td>China</td>
+          <td>Respect for elders; moral behavior; social harmony</td>
+          <td>Neither</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box"><strong>Sunni-Shia Split:</strong> After Muhammad's death, Muslims disagreed about who should lead next. This disagreement over <em>leadership</em> — not prayer, expansion, or pilgrimages — caused the permanent split. The death of Ali (4th caliph) is the key event.</div>
+  <div class="tip-box"><strong>China + Japan Venn diagram:</strong> The religion shared by both China and Japan is <em>Buddhism</em>. Shintoism is unique to Japan. Confucianism and Taoism are unique to China.</div>
+  <div class="sub-label">Who Am I? — Click to Reveal</div>
+  <p class="small-note">Click any card to see the answer.</p>
+  <div class="who-grid">
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"You only lose what you cling to." My followers seek to end suffering by following the Eightfold Path.</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Siddhartha Gautama / Buddhism</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"My sacred texts are the Vedas and Upanishads. I believe in karma, reincarnation, and many gods — Brahma, Vishnu, and Shiva among them."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Hinduism</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"My followers must make a pilgrimage to Mecca. My two holy cities are Mecca and Medina. My sacred text is the Quran."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Islam</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I believe in one God. My moral code is the Ten Commandments. The Torah is my central text."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Judaism</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"Living in harmony with nature is central to my philosophy. I call for a simple, humble life in all things."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Taoism</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"My followers believe Jesus is the Son of God. My text is the Bible. I believe in monotheism and salvation."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Christianity</div></div>
+    </div>
+  </div>
+  <div class="sub-label">Self-Check</div>
+  <div class="check-list">
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What caused the split in Islam after Muhammad's death?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">A disagreement over who should lead (who the rightful successor was). Not prayer, expansion, or pilgrimages — it was about leadership.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What do Judaism, Christianity, and Islam all have in common?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">All three are monotheistic. All three originated in the Middle East. All three trace roots to Abraham.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">How do Buddhists achieve enlightenment?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">By following the Eightfold Path. Not the Five Pillars (that's Islam) or the Upanishads (that's Hinduism).</div>
+    </div>
+  </div>
+</div>
+
+<!-- GREECE & ROME -->
+<div class="tab-content" id="tab-greecrome">
+  <h2 class="section-title">Ancient Greece &amp; Rome</h2>
+  <div class="sub-label">Key People</div>
+  <div class="key-terms">
+    <div class="term-item"><strong>Pericles</strong><span>Athenian leader during the Golden Age; championed democracy</span></div>
+    <div class="term-item"><strong>Socrates / Plato / Aristotle</strong><span>Greek philosophers — Homer was a poet, NOT a philosopher</span></div>
+    <div class="term-item"><strong>Hippocrates</strong><span>"Father of medicine" — treated disease with reason, not religion</span></div>
+    <div class="term-item"><strong>Alexander the Great</strong><span>Spread Greek culture (Hellenism) across a vast empire</span></div>
+    <div class="term-item"><strong>Julius Caesar</strong><span>Roman general; his assassination triggered the Republic's collapse</span></div>
+    <div class="term-item"><strong>Augustus</strong><span>First Roman emperor; began the Pax Romana</span></div>
+    <div class="term-item"><strong>Constantine</strong><span>Legalized Christianity; moved the capital to Constantinople</span></div>
+    <div class="term-item"><strong>Justinian</strong><span>Byzantine emperor; codified Roman law; reconquered lost territory</span></div>
+  </div>
+  <div class="sub-label">Key Events &amp; Concepts</div>
+  <div class="key-terms">
+    <div class="term-item"><strong>Peloponnesian War</strong><span>Athens vs. Sparta; ~30 years; ended Athens' Golden Age</span></div>
+    <div class="term-item"><strong>Punic Wars</strong><span>Rome vs. Carthage — Carthage was Rome's biggest obstacle to Mediterranean control</span></div>
+    <div class="term-item"><strong>Pax Romana</strong><span>~200 years of Roman peace; roads + uniform currency drove trade growth</span></div>
+    <div class="term-item"><strong>Roman Republic</strong><span>Government with Senate, Assemblies, and Consuls = Representative Government</span></div>
+    <div class="term-item"><strong>Aqueduct</strong><span>Roman structure built to carry water into towns and cities</span></div>
+    <div class="term-item"><strong>Pantheon</strong><span>Roman temple in Rome. The Parthenon is the Greek temple in Athens — don't mix them up.</span></div>
+  </div>
+  <div class="tip-box"><strong>Do not mix these up:</strong> Homer was a poet (wrote the Iliad and Odyssey) — he is <em>not</em> a philosopher. The philosophers are Socrates, Plato, and Aristotle. Homer will be listed as a wrong answer for philosophy questions.</div>
+  <div class="tip-box"><strong>Chronological order of Rome's fall:</strong> Formation of First Triumvirate → Assassination of Julius Caesar → Defeat of Marc Antony → Augustus becomes emperor.</div>
+  <div class="sub-label">Who Am I? — Click to Reveal</div>
+  <p class="small-note">Click any card to see the answer.</p>
+  <div class="who-grid">
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"We are called a democracy, for the administration is in the hands of the many and not of the few." I led Athens during its Golden Age.</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Pericles</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I conquered a vast empire and spread Greek culture as far as Egypt and India. I never lost a battle."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Alexander the Great</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am known as the father of medicine. I believed disease had natural causes, not divine punishment. Doctors still swear an oath in my name."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Hippocrates</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I legalized Christianity within the Roman Empire and moved its capital east. My city bears my name to this day."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Constantine</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"My codification of Roman law became the foundation of European legal systems. I also reconquered former Roman territory as Byzantine emperor."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Justinian</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the North African city that was Rome's biggest obstacle to Mediterranean control. Rome fought me in a series of wars."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Carthage (Punic Wars)</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the war fought between alliances led by Athens and Sparta. I lasted nearly 30 years and ended Athens' Golden Age."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">The Peloponnesian War</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the Roman structure built to carry water into cities. You can still find my arches standing in France and Spain today."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Aqueduct</div></div>
+    </div>
+  </div>
+  <div class="sub-label">Self-Check</div>
+  <div class="check-list">
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What characteristic was shared by BOTH Greek and Roman religion?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Polytheism — both worshipped many gods. Romans adopted most Greek gods and renamed them (e.g. Zeus became Jupiter; Apollo kept his name).</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What were the bodies of government in the Roman Republic?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">The Senate, Assemblies, and Consuls — all examples of Representative Government.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">How did Rome's military conquests change its economy and society?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Slavery became central to Rome's agricultural production. Conquered peoples were enslaved and used as labor on Roman farms.</div>
+    </div>
+  </div>
+</div>
+
+<!-- BYZANTINE & ISLAMIC -->
+<div class="tab-content" id="tab-byzantine">
+  <h2 class="section-title">Byzantine Empire &amp; Islamic World</h2>
+  <div class="sub-label">Eastern vs. Western Church — After 300 AD</div>
+  <div class="rel-table-wrap">
+    <table class="rel-table">
+      <thead>
+        <tr><th>Category</th><th>Western Church (Catholic)</th><th>Eastern Church (Orthodox)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Centered in</td><td>Rome</td><td>Constantinople</td></tr>
+        <tr><td>Led by</td><td>The Pope</td><td>The Patriarch</td></tr>
+        <tr><td>Language used</td><td>Latin</td><td>Greek</td></tr>
+        <tr><td>Spread to</td><td>Western Europe</td><td>Russia, Eastern Europe</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="sub-label">Key Terms</div>
+  <div class="key-terms">
+    <div class="term-item"><strong>Byzantine Empire</strong><span>Eastern Roman Empire; preserved Greek and Roman knowledge; capital = Constantinople</span></div>
+    <div class="term-item"><strong>Mosaics</strong><span>The art form most associated with Byzantine culture</span></div>
+    <div class="term-item"><strong>Battle of Tours (732)</strong><span>Stopped Muslim expansion into Western Europe</span></div>
+    <div class="term-item"><strong>Dome of the Rock</strong><span>Famous example of Islamic art and architecture; located in Jerusalem</span></div>
+    <div class="term-item"><strong>Arabic alphabet</strong><span>Spread through Islamic trade routes across Africa and Asia</span></div>
+    <div class="term-item"><strong>Five Pillars of Islam</strong><span>Core duties of all Muslims: faith, prayer, fasting, charity, pilgrimage</span></div>
+  </div>
+  <div class="sub-label">Who Am I? — Click to Reveal</div>
+  <p class="small-note">Click any card to see the answer.</p>
+  <div class="who-grid">
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the 732 battle that stopped Muslim armies from pushing further into Western Europe."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Battle of Tours</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the art form most associated with Byzantine culture — made from small colored tiles arranged into images inside churches."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Mosaics</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"My death as the fourth caliph caused a permanent split in Islam. Two major groups emerged from the disagreement about who should lead after me."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Ali (death led to the Sunni-Shia split)</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"Russia adopted my religion and my culture after contact with me. I also preserved the knowledge of ancient Greece and Rome in my libraries."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Byzantine Empire</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the group most responsible for spreading the Arabic writing system across Africa and Asia through my extensive trade networks."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Islamic traders</div></div>
+    </div>
+  </div>
+  <div class="sub-label">Self-Check</div>
+  <div class="check-list">
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">Why was Constantinople such a strategically important location?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">It was located on a peninsula, which made it easy to defend. It also sat at the crossroads of Europe and Asia, making it a prime trade hub.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What factor strengthened both the Byzantine Empire and Charlemagne's empire?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Unity between politics and religion — both empires combined political and religious authority to consolidate power.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">How did Orthodox Christianity come to Russia?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Through contact with the Byzantine Empire. Russia adopted Eastern Orthodox Christianity and Byzantine cultural practices.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MIDDLE AGES -->
+<div class="tab-content" id="tab-middleages">
+  <h2 class="section-title">The Middle Ages</h2>
+  <div class="sub-label">Key Terms</div>
+  <div class="key-terms">
+    <div class="term-item"><strong>Feudalism</strong><span>Political system where local lords held the most power; kings gave land in exchange for loyalty and military service</span></div>
+    <div class="term-item"><strong>Magna Carta (1215)</strong><span>Document that limited the power of the English king — first major step toward constitutional government</span></div>
+    <div class="term-item"><strong>Crusades</strong><span>Military campaigns to recapture the Holy Land (Jerusalem) from Muslims; launched by Pope Urban II in 1095</span></div>
+    <div class="term-item"><strong>Black Death</strong><span>Bubonic plague; spread from East Asia → Europe; killed millions; disrupted trade routes</span></div>
+    <div class="term-item"><strong>Chivalry</strong><span>The knight's code of honor and behavior</span></div>
+    <div class="term-item"><strong>Monasteries</strong><span>Basis of the first European universities; preserved ancient knowledge during the Middle Ages</span></div>
+    <div class="term-item"><strong>Vikings</strong><span>Invaders from Scandinavia who raided Europe during the Middle Ages</span></div>
+    <div class="term-item"><strong>Saladin</strong><span>Muslim leader who reconquered Jerusalem after the 2nd Crusade</span></div>
+    <div class="term-item"><strong>Richard I</strong><span>"Richard the Lion-Hearted" — King of England who led the 3rd Crusade</span></div>
+    <div class="term-item"><strong>Martyr</strong><span>A person willing to die for their beliefs</span></div>
+    <div class="term-item"><strong>Holy Land</strong><span>Jerusalem and surrounding region — located in what is now Israel/Palestine</span></div>
+    <div class="term-item"><strong>Trans-Saharan Routes</strong><span>Trade routes that allowed West African empires (Ghana, Mali, Songhai) to grow wealthy</span></div>
+  </div>
+  <div class="tip-box"><strong>Black Death direction:</strong> The plague spread from East Asia → Europe, not the reverse. Flowchart order: Declining population in Asia → Declining population in Europe → Disruption of trade routes.</div>
+  <div class="sub-label">Who Am I? — Click to Reveal</div>
+  <p class="small-note">Click any card to see the answer.</p>
+  <div class="who-grid">
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"In 1215, I forced the King of England to acknowledge that even he was not above the law."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Magna Carta</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"In 1095, Pope Urban II called on Christians to join me. My original goal was to recapture Jerusalem from Muslim control."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">The First Crusade</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the disease that killed millions in Asia and Europe in the 14th century. Rats and fleas carried me along trade routes."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">The Black Death (Bubonic Plague)</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the Muslim military leader who recaptured Jerusalem after the 2nd Crusade. Even my enemies respected my skill and honor."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Saladin</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the institution that held the most power in Western Europe during the Middle Ages. Kings feared me as much as armies did."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">The Catholic Church</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"We are the African empires of Ghana, Mali, and Songhai. We grew wealthy because we sat near the routes that connected sub-Saharan Africa to the Mediterranean."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">West African empires near the Trans-Saharan trade routes</div></div>
+    </div>
+  </div>
+  <div class="sub-label">Self-Check</div>
+  <div class="check-list">
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What was the most important result of the rise of feudalism?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Local lords held the most political power — not kings or central governments. Power was decentralized.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What were the first European universities based on?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">The scholarly contributions of monasteries. Monks preserved ancient texts and learning throughout the Middle Ages.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What was the original goal of the Crusades?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">To recapture the Holy Land (Jerusalem) from Muslim control. Pope Urban II launched the First Crusade in 1095 with a famous speech.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What event helped spread Islam in Africa?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">The establishment of trade with Timbuktu. Islamic traders brought their religion along trade routes into Africa.</div>
+    </div>
+  </div>
+</div>
+
+<!-- RENAISSANCE -->
+<div class="tab-content" id="tab-renaissance">
+  <h2 class="section-title">The Renaissance</h2>
+  <div class="sub-label">Fast Facts</div>
+  <div class="key-terms">
+    <div class="term-item"><strong>Renaissance means</strong><span>"Rebirth" — revival of classical Greek and Roman ideas and art</span></div>
+    <div class="term-item"><strong>When</strong><span>Approximately 1350–1600 CE</span></div>
+    <div class="term-item"><strong>Where it began</strong><span>Italy — city-states of Florence, Venice, and Genoa</span></div>
+    <div class="term-item"><strong>Humanism</strong><span>Focus on human potential, reason, and individual worth; the driving intellectual movement</span></div>
+    <div class="term-item"><strong>Perspective</strong><span>Art technique where distant objects appear smaller — creates illusion of 3D depth</span></div>
+    <div class="term-item"><strong>Printing press</strong><span>Gutenberg's movable-type invention; led to mass production of books and rapid spread of ideas</span></div>
+  </div>
+  <div class="sub-label">Key People</div>
+  <div class="key-terms">
+    <div class="term-item"><strong>Leonardo da Vinci</strong><span>Painted the Last Supper and Mona Lisa; also a sculptor, scientist, and inventor</span></div>
+    <div class="term-item"><strong>Michelangelo</strong><span>Painted the Sistine Chapel; sculpted David and the Pietà</span></div>
+    <div class="term-item"><strong>Machiavelli</strong><span>Wrote The Prince — argued leaders need absolute, pragmatic power to survive</span></div>
+    <div class="term-item"><strong>Gutenberg</strong><span>Invented the movable-type printing press; made books widely available for the first time</span></div>
+    <div class="term-item"><strong>Raphael / Donatello</strong><span>Other major Renaissance artists</span></div>
+  </div>
+  <div class="tip-box"><strong>Most common mix-up:</strong> David = Michelangelo. Last Supper = da Vinci. Do not swap them. Machiavelli wrote The Prince — it is a political essay, not a painting.</div>
+  <div class="sub-label">Who Am I? — Click to Reveal</div>
+  <p class="small-note">Click any card to see the answer.</p>
+  <div class="who-grid">
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I painted the Last Supper and the Mona Lisa. I also designed flying machines and studied human anatomy. Some call me the original 'Renaissance man.'"</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Leonardo da Vinci</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I sculpted David and the Pietà. I also painted the ceiling of the Sistine Chapel. My name ends in 'o' and people constantly spell it with an extra 'a.'"</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Michelangelo</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I wrote The Prince. I argued that leaders must be both a lion and a fox — powerful and cunning. My name became an adjective for ruthless political thinking."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Machiavelli</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"My invention made it possible to print books quickly and cheaply. Ideas spread across Europe faster than ever before because of me."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Gutenberg (movable-type printing press)</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the Renaissance technique that makes paintings look three-dimensional. Objects in the distance appear smaller than those up close."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Perspective</div></div>
+    </div>
+    <div class="who-card" onclick="this.classList.toggle('revealed')">
+      <div class="clue">"I am the intellectual movement that drove the Renaissance. I focused on human potential, reason, and the individual — shifting art and scholarship away from purely religious themes."</div>
+      <div class="answer-area"><div class="hint">click to reveal</div><div class="answer">Humanism</div></div>
+    </div>
+  </div>
+  <div class="sub-label">Self-Check</div>
+  <div class="check-list">
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What movement had the greatest influence on the Renaissance?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Humanism — the belief in human potential, reason, and individual worth. It shifted focus away from purely religious themes in art and scholarship.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What was the impact of Gutenberg's movable-type printing press?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">It enabled rapid production of books and spread of ideas. Before it, books had to be copied by hand — slow and expensive. Afterword, ideas moved fast.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What was Machiavelli's main argument in The Prince?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">That rulers need absolute, pragmatic power. It is sometimes necessary to be feared rather than loved, and deception is acceptable for political survival.</div>
+    </div>
+    <div class="check-item" onclick="this.classList.toggle('open')">
+      <div class="check-q">What type of art is shown in the image of the flat, religious-themed painting (gold background, stiff figures) on the test?<span class="reveal-tag">REVEAL</span></div>
+      <div class="check-a">Middle Ages Art — flat, no perspective, heavy religious focus. Renaissance art is more realistic, uses perspective, and shows emotion and individuality.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showTab(btn, id) {
+  document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
