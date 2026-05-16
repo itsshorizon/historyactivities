@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World History Championship Bracket</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Helvetica Neue', 'Arial Black', sans-serif;
+    background: #f4f1e8;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(212, 160, 23, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(142, 68, 173, 0.06) 0%, transparent 40%);
+    color: #1a1a1a;
+    padding: 16px 20px 30px;
+    min-width: 1700px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #1a1a1a;
+  }
+
+  .title-block { display: flex; align-items: baseline; gap: 16px; }
+
+  .title {
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    line-height: 1;
+    color: #1a1a1a;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #888;
+    text-transform: uppercase;
+  }
+
+  .controls { display: flex; gap: 12px; align-items: center; }
+
+  .reset-btn {
+    padding: 10px 22px;
+    background: #1a1a1a;
+    color: #f4f1e8;
+    border: 3px solid #1a1a1a;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.15s;
+  }
+  .reset-btn:hover { background: #f4f1e8; color: #1a1a1a; }
+
+  .legend {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-badge {
+    background: #e74c3c;
+    color: white;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  /* ---------- TOURNAMENT GRID ---------- */
+  .tournament {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 0 12px;
+  }
+
+  /* ---------- CONFERENCE SECTIONS ---------- */
+  .conf {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+  }
+
+  .conf-header {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 900;
+    padding: 10px 0;
+    margin-bottom: 6px;
+    color: white;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border: 3px solid #1a1a1a;
+    position: relative;
+  }
+  .conf-header::before, .conf-header::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 16px;
+    height: 3px;
+    background: #1a1a1a;
+  }
+  .conf-header::before { left: -16px; }
+  .conf-header::after { right: -16px; }
+
+  .conf-bracket {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+  }
+  .conf-bracket.reversed { flex-direction: row-reverse; }
+
+  .round {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 0 4px;
+    position: relative;
+  }
+
+  .round-label {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #999;
+    text-transform: uppercase;
+  }
+
+  /* ---------- GAME CARDS ---------- */
+  .game {
+    background: white;
+    border: 3px solid #1a1a1a;
+    margin: 6px 2px;
+    position: relative;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .game:hover { box-shadow: 4px 4px 0 rgba(0,0,0,0.15); }
+
+  .game.upset::after {
+    content: '⚡ UPSET';
+    position: absolute;
+    top: -12px;
+    right: -10px;
+    background: #e74c3c;
+    color: white;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    transform: rotate(6deg);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    z-index: 10;
+    border: 2px solid #1a1a1a;
+  }
+
+  .team-slot {
+    display: flex;
+    align-items: stretch;
+    cursor: pointer;
+    border-bottom: 2px solid #1a1a1a;
+    background: white;
+    transition: background 0.15s;
+    min-height: 44px;
+    user-select: none;
+  }
+  .team-slot:last-child { border-bottom: none; }
+  .team-slot:hover:not(.empty):not(.locked) { background: #fff9c4; }
+
+  .team-slot.winner {
+    background: #d4f4dd;
+    font-weight: 900;
+  }
+  .team-slot.winner .team-name { font-weight: 900; }
+
+  .team-slot.loser {
+    opacity: 0.35;
+    background: #ececec;
+  }
+  .team-slot.loser .team-name { text-decoration: line-through; }
+
+  .team-slot.empty {
+    color: #bbb;
+    font-style: italic;
+    cursor: not-allowed;
+    background: #fafafa;
+  }
+  .team-slot.empty .team-name { font-size: 11px; }
+
+  /* ---------- SEED BADGE ---------- */
+  .seed-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    width: 38px;
+    font-weight: 900;
+    font-size: 22px;
+    color: white;
+    border-right: 2px solid #1a1a1a;
+    flex-shrink: 0;
+    letter-spacing: -1px;
+  }
+
+  .team-slot.empty .seed-badge {
+    background: #ddd !important;
+    color: #999;
+    font-size: 14px;
+    font-style: normal;
+  }
+
+  .team-name {
+    flex: 1;
+    padding: 4px 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.15;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.2px;
+  }
+
+  /* ---------- CONFERENCE COLORS ---------- */
+  .ancient .conf-header { background: #d4a017; }
+  .ancient .seed-badge { background: #d4a017; }
+
+  .classical .conf-header { background: #c0392b; }
+  .classical .seed-badge { background: #c0392b; }
+
+  .post-classical .conf-header { background: #16a085; }
+  .post-classical .seed-badge { background: #16a085; }
+
+  .renaissance .conf-header { background: #6c3483; }
+  .renaissance .seed-badge { background: #6c3483; }
+
+  /* ---------- CENTER COLUMN ---------- */
+  .center-column {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    display: grid;
+    grid-template-rows: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 6px;
+  }
+
+  .sf-wrap { display: flex; flex-direction: column; justify-content: center; }
+
+  .sf-label, .champ-label {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #555;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .champ-label {
+    font-size: 16px;
+    color: #1a1a1a;
+    letter-spacing: 5px;
+    margin-bottom: 8px;
+    margin-top: 8px;
+  }
+
+  .game.semifinal {
+    border-width: 3px;
+    border-color: #1a1a1a;
+  }
+  .game.semifinal .seed-badge { background: #1a1a1a; }
+  .game.semifinal .team-slot { min-height: 52px; }
+  .game.semifinal .team-name { font-size: 14px; font-weight: 700; }
+
+  /* Championship: GOLD */
+  .game.championship {
+    border: 4px solid #b8860b;
+    background: linear-gradient(135deg, #fff8d8 0%, #ffe580 100%);
+    box-shadow: 6px 6px 0 rgba(184, 134, 11, 0.35);
+  }
+  .game.championship .seed-badge {
+    background: #b8860b;
+    border-right-color: #b8860b;
+    font-size: 26px;
+    min-width: 46px;
+    width: 46px;
+  }
+  .game.championship .team-slot {
+    min-height: 64px;
+    border-color: #b8860b;
+    background: transparent;
+  }
+  .game.championship .team-slot.winner {
+    background: rgba(255, 215, 0, 0.6);
+  }
+  .game.championship .team-name {
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .game.championship .team-slot.empty .seed-badge {
+    background: #d4c08a !important;
+    color: white;
+  }
+
+  .trophy-line {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: #b8860b;
+    margin-top: 6px;
+  }
+  .winner-display {
+    text-align: center;
+    margin-top: 8px;
+    padding: 8px;
+    background: #1a1a1a;
+    color: #ffe580;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    display: none;
+  }
+  .winner-display.show { display: block; }
+
+  /* ---------- LAYOUT POSITIONING ---------- */
+  .conf.ancient        { grid-row: 1; grid-column: 1; }
+  .conf.post-classical { grid-row: 1; grid-column: 3; }
+  .conf.classical      { grid-row: 2; grid-column: 1; }
+  .conf.renaissance    { grid-row: 2; grid-column: 3; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="title-block">
+    <div class="title">WORLD HISTORY CHAMPIONSHIP</div>
+    <div class="subtitle">Significance Bracket</div>
+  </div>
+  <div class="controls">
+    <div class="legend">
+      <span class="legend-badge">⚡ UPSET</span>
+      <span>= lower seed beats higher seed</span>
+    </div>
+    <button class="reset-btn" onclick="resetBracket()">Reset</button>
+  </div>
+</div>
+
+<div class="tournament" id="tournament"></div>
+
+<script>
+/* ---------- DATA ---------- */
+const CONFS = {
+  ancient: {
+    label: 'ANCIENT',
+    teams: {
+      1: { name: 'Development of Writing', bye: true },
+      2: { name: 'Nile River Agricultural System' },
+      3: { name: 'Code of Hammurabi' },
+      4: { name: 'Persian Wars', bye: true },
+      5: { name: "Alexander the Great's Conquests" },
+      6: { name: 'Founding of Democracy in Athens' }
+    }
+  },
+  classical: {
+    label: 'CLASSICAL',
+    teams: {
+      1: { name: 'Fall of the Western Roman Empire', bye: true },
+      2: { name: 'Crucifixion of Jesus Christ', bye: true },
+      3: { name: 'Pax Romana' },
+      4: { name: 'Silk Road Established' },
+      5: { name: 'Rise of the Gupta Empire' },
+      6: { name: 'Han Dynasty Unification of China' }
+    }
+  },
+  'post-classical': {
+    label: 'POST-CLASSICAL',
+    teams: {
+      1: { name: "Rise of Islam / Muhammad's Revelations", bye: true },
+      2: { name: 'The Crusades', bye: true },
+      3: { name: 'Mongol Conquests' },
+      4: { name: 'The Black Death' },
+      5: { name: "Mali Empire / Mansa Musa's Hajj" },
+      6: { name: 'Fall of the Byzantine Empire (1453)' }
+    }
+  },
+  renaissance: {
+    label: 'RENAISSANCE',
+    teams: {
+      1: { name: "Gutenberg's Printing Press", bye: true },
+      2: { name: 'Columbus / Age of Exploration' },
+      3: { name: 'Protestant Reformation' },
+      4: { name: 'Scientific Revolution Begins' },
+      5: { name: 'Ottoman Empire at Its Peak' }
+    }
+  }
+};
+
+/* ---------- GAMES ----------
+   Each game: {teams:[ref|null, ref|null], winner: null|0|1, next: gameId|null, nextSlot: 0|1}
+   ref shape: {conf, seed}                                                                  */
+function buildGames() {
+  return {
+    // ANCIENT — seeds 1 and 4 bye
+    'A-R1-1': { conf:'ancient', label:'R1', teams:[{conf:'ancient',seed:3},{conf:'ancient',seed:6}], winner:null, next:'A-R2-1', nextSlot:1 },
+    'A-R1-2': { conf:'ancient', label:'R1', teams:[{conf:'ancient',seed:2},{conf:'ancient',seed:5}], winner:null, next:'A-R2-2', nextSlot:1 },
+    'A-R2-1': { conf:'ancient', label:'R2', teams:[{conf:'ancient',seed:1}, null], winner:null, next:'A-CF', nextSlot:0 },
+    'A-R2-2': { conf:'ancient', label:'R2', teams:[{conf:'ancient',seed:4}, null], winner:null, next:'A-CF', nextSlot:1 },
+    'A-CF':   { conf:'ancient', label:'CONF FINAL', teams:[null, null], winner:null, next:'SF1', nextSlot:0 },
+
+    // CLASSICAL — seeds 1 and 2 bye
+    'C-R1-1': { conf:'classical', label:'R1', teams:[{conf:'classical',seed:4},{conf:'classical',seed:5}], winner:null, next:'C-R2-1', nextSlot:1 },
+    'C-R1-2': { conf:'classical', label:'R1', teams:[{conf:'classical',seed:3},{conf:'classical',seed:6}], winner:null, next:'C-R2-2', nextSlot:1 },
+    'C-R2-1': { conf:'classical', label:'R2', teams:[{conf:'classical',seed:1}, null], winner:null, next:'C-CF', nextSlot:0 },
+    'C-R2-2': { conf:'classical', label:'R2', teams:[{conf:'classical',seed:2}, null], winner:null, next:'C-CF', nextSlot:1 },
+    'C-CF':   { conf:'classical', label:'CONF FINAL', teams:[null, null], winner:null, next:'SF1', nextSlot:1 },
+
+    // POST-CLASSICAL — seeds 1 and 2 bye
+    'P-R1-1': { conf:'post-classical', label:'R1', teams:[{conf:'post-classical',seed:4},{conf:'post-classical',seed:5}], winner:null, next:'P-R2-1', nextSlot:1 },
+    'P-R1-2': { conf:'post-classical', label:'R1', teams:[{conf:'post-classical',seed:3},{conf:'post-classical',seed:6}], winner:null, next:'P-R2-2', nextSlot:1 },
+    'P-R2-1': { conf:'post-classical', label:'R2', teams:[{conf:'post-classical',seed:1}, null], winner:null, next:'P-CF', nextSlot:0 },
+    'P-R2-2': { conf:'post-classical', label:'R2', teams:[{conf:'post-classical',seed:2}, null], winner:null, next:'P-CF', nextSlot:1 },
+    'P-CF':   { conf:'post-classical', label:'CONF FINAL', teams:[null, null], winner:null, next:'SF2', nextSlot:0 },
+
+    // RENAISSANCE — only seed 1 has bye (5 teams)
+    'R-R1-1': { conf:'renaissance', label:'R1', teams:[{conf:'renaissance',seed:4},{conf:'renaissance',seed:5}], winner:null, next:'R-R2-1', nextSlot:1 },
+    'R-R2-1': { conf:'renaissance', label:'R2', teams:[{conf:'renaissance',seed:1}, null], winner:null, next:'R-CF', nextSlot:0 },
+    'R-R2-2': { conf:'renaissance', label:'R2', teams:[{conf:'renaissance',seed:2},{conf:'renaissance',seed:3}], winner:null, next:'R-CF', nextSlot:1 },
+    'R-CF':   { conf:'renaissance', label:'CONF FINAL', teams:[null, null], winner:null, next:'SF2', nextSlot:1 },
+
+    // FINAL FOUR
+    'SF1':   { conf:'final-four', label:'SEMIFINAL', teams:[null, null], winner:null, next:'CHAMP', nextSlot:0 },
+    'SF2':   { conf:'final-four', label:'SEMIFINAL', teams:[null, null], winner:null, next:'CHAMP', nextSlot:1 },
+    'CHAMP': { conf:'championship', label:'CHAMPIONSHIP', teams:[null, null], winner:null, next:null, nextSlot:null }
+  };
+}
+
+let GAMES = buildGames();
+
+/* ---------- LOOKUP HELPERS ---------- */
+function getTeam(ref) {
+  if (!ref) return null;
+  return { ...CONFS[ref.conf].teams[ref.seed], seed: ref.seed, conf: ref.conf };
+}
+
+/* ---------- CLICK HANDLER ---------- */
+function clickSlot(gameId, slotIdx) {
+  const g = GAMES[gameId];
+  if (!g.teams[slotIdx]) return;       // empty slot
+  if (g.winner === slotIdx) {
+    // de-select: clear winner + clear downstream
+    g.winner = null;
+    clearDownstream(gameId);
+  } else {
+    // pick new winner
+    const previousWinner = g.winner;
+    g.winner = slotIdx;
+    propagate(gameId);
+    if (previousWinner !== null) {
+      // winner changed - ensure downstream got rebuilt
+    }
+  }
+  render();
+}
+
+function propagate(gameId) {
+  const g = GAMES[gameId];
+  if (g.next === null) return;
+  const next = GAMES[g.next];
+  const winningRef = g.teams[g.winner];
+
+  const oldRef = next.teams[g.nextSlot];
+  next.teams[g.nextSlot] = winningRef;
+
+  // If the team in that slot changed (different team), clear downstream winner
+  const oldKey = oldRef ? `${oldRef.conf}-${oldRef.seed}` : null;
+  const newKey = winningRef ? `${winningRef.conf}-${winningRef.seed}` : null;
+  if (oldKey !== newKey && next.winner !== null) {
+    next.winner = null;
+    clearDownstream(g.next);
+  }
+}
+
+function clearDownstream(gameId) {
+  const g = GAMES[gameId];
+  if (g.next === null) return;
+  const next = GAMES[g.next];
+  next.teams[g.nextSlot] = null;
+  if (next.winner !== null) {
+    next.winner = null;
+    clearDownstream(g.next);
+  }
+}
+
+function isUpset(g) {
+  if (g.winner === null) return false;
+  const winRef = g.teams[g.winner];
+  const loseRef = g.teams[1 - g.winner];
+  if (!winRef || !loseRef) return false;     // bye games can't be upsets
+  if (winRef.conf !== loseRef.conf) return false; // cross-conf games handled separately
+  return winRef.seed > loseRef.seed;
+}
+
+function isCrossConfUpset(g) {
+  // Used for SF + Championship: track underdog if seeds differ across confs
+  if (g.winner === null) return false;
+  const winRef = g.teams[g.winner];
+  const loseRef = g.teams[1 - g.winner];
+  if (!winRef || !loseRef) return false;
+  return winRef.seed > loseRef.seed;
+}
+
+function resetBracket() {
+  GAMES = buildGames();
+  render();
+}
+
+/* ---------- RENDER ---------- */
+function renderGame(gameId, opts = {}) {
+  const g = GAMES[gameId];
+  const upset = (opts.isFinalFour || opts.isChampionship) ? isCrossConfUpset(g) : isUpset(g);
+
+  const classes = ['game'];
+  if (upset) classes.push('upset');
+  if (opts.isFinalFour) classes.push('semifinal');
+  if (opts.isChampionship) classes.push('championship');
+
+  let html = `<div class="${classes.join(' ')}" data-game="${gameId}">`;
+  for (let i = 0; i < 2; i++) {
+    const ref = g.teams[i];
+    if (ref) {
+      const team = getTeam(ref);
+      const isWin = g.winner === i;
+      const isLose = g.winner !== null && g.winner !== i;
+      const cls = ['team-slot'];
+      if (isWin) cls.push('winner');
+      if (isLose) cls.push('loser');
+      // Color override for SF/Champ: use the team's conference color
+      const seedColor = opts.isFinalFour || opts.isChampionship
+        ? confColor(ref.conf)
+        : null;
+      html += `<div class="${cls.join(' ')}" onclick="clickSlot('${gameId}',${i})">
+        <div class="seed-badge"${seedColor ? ` style="background:${seedColor};border-right-color:${seedColor}"` : ''}>${ref.seed}</div>
+        <div class="team-name">${team.name}</div>
+      </div>`;
+    } else {
+      html += `<div class="team-slot empty">
+        <div class="seed-badge">?</div>
+        <div class="team-name">TBD</div>
+      </div>`;
+    }
+  }
+  html += `</div>`;
+  return html;
+}
+
+function confColor(conf) {
+  return {
+    ancient: '#d4a017',
+    classical: '#c0392b',
+    'post-classical': '#16a085',
+    renaissance: '#6c3483'
+  }[conf] || '#1a1a1a';
+}
+
+function render() {
+  const t = document.getElementById('tournament');
+  t.innerHTML = `
+    <!-- TOP-LEFT: ANCIENT -->
+    <div class="conf ancient">
+      <div class="conf-header">${CONFS.ancient.label}</div>
+      <div class="conf-bracket">
+        <div class="round"><div class="round-label">Round 1</div>${renderGame('A-R1-1')}${renderGame('A-R1-2')}</div>
+        <div class="round"><div class="round-label">Round 2</div>${renderGame('A-R2-1')}${renderGame('A-R2-2')}</div>
+        <div class="round"><div class="round-label">Conf Final</div>${renderGame('A-CF')}</div>
+      </div>
+    </div>
+
+    <!-- TOP-RIGHT: POST-CLASSICAL -->
+    <div class="conf post-classical">
+      <div class="conf-header">${CONFS['post-classical'].label}</div>
+      <div class="conf-bracket reversed">
+        <div class="round"><div class="round-label">Round 1</div>${renderGame('P-R1-1')}${renderGame('P-R1-2')}</div>
+        <div class="round"><div class="round-label">Round 2</div>${renderGame('P-R2-1')}${renderGame('P-R2-2')}</div>
+        <div class="round"><div class="round-label">Conf Final</div>${renderGame('P-CF')}</div>
+      </div>
+    </div>
+
+    <!-- BOTTOM-LEFT: CLASSICAL -->
+    <div class="conf classical">
+      <div class="conf-header">${CONFS.classical.label}</div>
+      <div class="conf-bracket">
+        <div class="round"><div class="round-label">Round 1</div>${renderGame('C-R1-1')}${renderGame('C-R1-2')}</div>
+        <div class="round"><div class="round-label">Round 2</div>${renderGame('C-R2-1')}${renderGame('C-R2-2')}</div>
+        <div class="round"><div class="round-label">Conf Final</div>${renderGame('C-CF')}</div>
+      </div>
+    </div>
+
+    <!-- BOTTOM-RIGHT: RENAISSANCE -->
+    <div class="conf renaissance">
+      <div class="conf-header">${CONFS.renaissance.label}</div>
+      <div class="conf-bracket reversed">
+        <div class="round"><div class="round-label">Round 1</div>${renderGame('R-R1-1')}<div style="flex:1"></div></div>
+        <div class="round"><div class="round-label">Round 2</div>${renderGame('R-R2-1')}${renderGame('R-R2-2')}</div>
+        <div class="round"><div class="round-label">Conf Final</div>${renderGame('R-CF')}</div>
+      </div>
+    </div>
+
+    <!-- CENTER: SEMIFINALS + CHAMPIONSHIP -->
+    <div class="center-column">
+      <div class="sf-wrap">
+        <div class="sf-label">Semifinal 1</div>
+        ${renderGame('SF1', {isFinalFour:true})}
+      </div>
+      <div>
+        <div class="trophy-line">★ ★ ★</div>
+        <div class="champ-label">CHAMPIONSHIP</div>
+        ${renderGame('CHAMP', {isChampionship:true})}
+        <div class="trophy-line">★ ★ ★</div>
+        ${renderChampWinnerBanner()}
+      </div>
+      <div class="sf-wrap">
+        <div class="sf-label">Semifinal 2</div>
+        ${renderGame('SF2', {isFinalFour:true})}
+      </div>
+    </div>
+  `;
+}
+
+function renderChampWinnerBanner() {
+  const c = GAMES.CHAMP;
+  if (c.winner === null) return '';
+  const winRef = c.teams[c.winner];
+  if (!winRef) return '';
+  const team = getTeam(winRef);
+  return `<div class="winner-display show">🏆 ${team.name.toUpperCase()} 🏆</div>`;
+}
+
+render();
+</script>
+</body>
+</html>
